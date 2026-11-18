@@ -19,3 +19,10 @@
 .dg-appearance-custom-selected, .dg-appearance-custom:has(:focus-visible) { outline: 2px solid var(--text-normal); outline-offset: 3px; }
 .dg-appearance-dialog footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
 @media print { .dg-appearance-dialog { display: none !important; } }
+
+/* SVG image media queries follow the site selection, including title images. */
+body.theme-light main.content img:is([src$=".svg" i], [src*=".svg?" i], [src^="data:image/svg+xml"]) { color-scheme: light !important; }
+body.theme-dark main.content img:is([src$=".svg" i], [src*=".svg?" i], [src^="data:image/svg+xml"]) { color-scheme: dark !important; }
+@media print {
+  body main.content img:is([src$=".svg" i], [src*=".svg?" i], [src^="data:image/svg+xml"]) { color-scheme: light !important; }
+}

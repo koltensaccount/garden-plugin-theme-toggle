@@ -31,6 +31,7 @@ module.exports = {
     });
   },
   setupMarkdown(md, context) {
+    md.use(require('./lib/adaptive-svg.cjs').adaptiveSvg);
     md.use(displayMathLayout);
     if (context.settings.renderEasyTikz === false) return;
     const original = md.renderer.rules.fence;
