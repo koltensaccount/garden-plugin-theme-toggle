@@ -1,21 +1,337 @@
-.dg-appearance-dialog { width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; padding: 22px; border: 1px solid var(--background-modifier-border); border-radius: 6px; background: var(--background-primary); color: var(--text-normal); }
-.dg-appearance-dialog h2 { margin: 0 0 22px; font-size: 20px; }
-.dg-appearance-dialog label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; font-size: 13px; }
-.dg-appearance-dialog label[hidden] { display: none; }
-.dg-appearance-dialog, .dg-appearance-dialog :is(button, input, select, legend) { font-family: inherit; }
-.dg-appearance-dialog label > span { display: flex; align-items: center; gap: 8px; }
-.dg-appearance-dialog input[type="range"] { width: 125px; max-width: 32vw; }
-.dg-appearance-dialog output { min-width: 42px; font-variant-numeric: tabular-nums; }
-.dg-appearance-dialog fieldset { margin: 18px 0; padding: 0; border: 0; }
-.dg-appearance-dialog legend { margin-bottom: 10px; font-size: 13px; }
-.dg-appearance-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
-.dg-appearance-swatch { flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; border: 2px solid transparent; border-radius: 50%; box-sizing: border-box; box-shadow: none; }
-.dg-appearance-swatch[aria-pressed="true"], .dg-appearance-swatch:focus-visible { outline: 2px solid var(--text-normal); outline-offset: 3px; }
-.dg-appearance-dialog .dg-appearance-custom { position: relative; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; margin: 0; padding: 0; gap: 0; border: 2px solid transparent; border-radius: 50%; box-sizing: border-box; overflow: hidden; cursor: pointer; }
-.dg-appearance-custom input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; border: 0; cursor: pointer; }
-.dg-appearance-custom .lucide { width: 14px; height: 14px; pointer-events: none; }
-.dg-appearance-custom :is(.lucide, span) { color: inherit !important; }
-.dg-appearance-custom .lucide + span { display: none; }
-.dg-appearance-custom-selected, .dg-appearance-custom:has(:focus-visible) { outline: 2px solid var(--text-normal); outline-offset: 3px; }
-.dg-appearance-dialog footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
-@media print { .dg-appearance-dialog { display: none !important; } }
+@media screen {
+  html[data-dg-color-scheme="dark"],
+  body[data-dg-color-scheme="dark"] {
+    color-scheme: dark;
+  }
+  html[data-dg-color-scheme="light"],
+  body[data-dg-color-scheme="light"] {
+    color-scheme: light;
+  }
+  body[data-dg-font="serif"] main.content:not(.canvas-page) {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body[data-dg-font="sans"] main.content:not(.canvas-page) {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+.dg-appearance-dialog {
+  width: min(392px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 22px;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.28));
+  border-radius: 12px;
+  background: var(--background-primary, #ffffff);
+  color: var(--text-normal, #171717);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.36), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.dg-appearance-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.dg-appearance-dialog h2 {
+  margin: 0 0 18px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.dg-appearance-dialog label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  min-height: 36px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.dg-appearance-dialog label[hidden] {
+  display: none;
+}
+
+.dg-appearance-dialog,
+.dg-appearance-dialog :is(button, input, select, legend) {
+  font-family: inherit;
+}
+
+.dg-appearance-dialog label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Genuine pill toggle switch */
+.dg-appearance-dialog input[role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  margin: 5px 0;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.35));
+  border-radius: 999px;
+  background: var(--background-secondary, rgba(128, 128, 128, 0.24));
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.dg-appearance-dialog input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--background-primary, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: transform 140ms ease;
+}
+
+.dg-appearance-dialog input[role="switch"]:checked {
+  background: var(--interactive-accent, #5b7cfa);
+  border-color: transparent;
+}
+
+.dg-appearance-dialog input[role="switch"]:checked::before {
+  transform: translateX(18px);
+  background: var(--text-on-accent, #ffffff);
+}
+
+.dg-appearance-dialog input[type="range"] {
+  width: 132px;
+  max-width: 34vw;
+  min-height: 36px;
+  margin: 0;
+  accent-color: var(--interactive-accent, #5b7cfa);
+  cursor: pointer;
+}
+
+.dg-appearance-dialog output {
+  min-width: 46px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, inherit);
+}
+
+.dg-appearance-dialog select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 36px;
+  min-width: 120px;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.32));
+  border-radius: 8px;
+  background-color: var(--background-secondary, rgba(128, 128, 128, 0.12));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 14px 14px;
+  color: var(--text-normal, inherit);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.dg-appearance-dialog fieldset {
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+}
+
+.dg-appearance-dialog legend {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+
+.dg-appearance-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.dg-appearance-swatch {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 2px solid rgba(128, 128, 128, 0.18);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background-color: var(--dg-swatch-color, var(--interactive-accent, #5b7cfa));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: transform 120ms ease, outline-offset 120ms ease;
+}
+
+.dg-appearance-swatch[aria-pressed="true"],
+.dg-appearance-swatch:focus-visible {
+  outline: 2px solid var(--text-normal, currentColor);
+  outline-offset: 3px;
+}
+
+.dg-appearance-dialog .dg-appearance-custom {
+  position: relative;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 2px solid rgba(128, 128, 128, 0.28);
+  border-radius: 50%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--dg-swatch-color, var(--background-secondary, rgba(128, 128, 128, 0.18)));
+  color: var(--dg-swatch-ink, var(--text-normal, currentColor));
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.dg-appearance-dialog .dg-appearance-custom.dg-appearance-custom-unpicked {
+  border: 1.5px dashed var(--background-modifier-border, rgba(128, 128, 128, 0.55));
+  background: var(--background-secondary, rgba(128, 128, 128, 0.14));
+  color: var(--text-normal, currentColor);
+}
+
+.dg-appearance-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.dg-appearance-custom .dg-icon {
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  color: inherit;
+}
+
+.dg-appearance-custom-selected,
+.dg-appearance-custom:has(:focus-visible) {
+  outline: 2px solid var(--text-normal, currentColor);
+  outline-offset: 3px;
+}
+
+.dg-appearance-dialog footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.dg-appearance-dialog footer button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+}
+
+.dg-appearance-dialog .dg-appearance-reset {
+  border: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.32));
+  background: transparent;
+  color: var(--text-normal, inherit);
+}
+
+.dg-appearance-dialog .dg-appearance-done {
+  border: 1px solid transparent;
+  background: var(--interactive-accent, #5b7cfa);
+  color: var(--text-on-accent, #ffffff);
+  font-weight: 600;
+}
+
+.dg-appearance-dialog :is(button, input, select):focus-visible {
+  outline: 2px solid var(--interactive-accent, #5b7cfa);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dg-appearance-swatch:hover,
+  .dg-appearance-dialog .dg-appearance-custom:hover {
+    transform: scale(1.07);
+  }
+  .dg-appearance-dialog .dg-appearance-reset:hover {
+    background: var(--background-modifier-hover, rgba(128, 128, 128, 0.12));
+  }
+  .dg-appearance-dialog .dg-appearance-done:hover {
+    background: var(--interactive-accent-hover, var(--interactive-accent, #4a6be8));
+  }
+}
+
+.dg-appearance-swatch:active,
+.dg-appearance-dialog .dg-appearance-custom:active,
+.dg-appearance-dialog footer button:active {
+  transform: scale(0.96);
+}
+
+@media (pointer: coarse) {
+  .dg-appearance-dialog label {
+    min-height: 44px;
+  }
+  .dg-appearance-dialog input[type="range"],
+  .dg-appearance-dialog select,
+  .dg-appearance-dialog footer button {
+    min-height: 44px;
+  }
+  .dg-appearance-swatch,
+  .dg-appearance-dialog .dg-appearance-custom {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dg-appearance-dialog {
+    padding: 16px;
+  }
+  .dg-appearance-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 36px);
+    gap: 10px 14px;
+  }
+  .dg-appearance-dialog input[type="range"] {
+    width: 96px;
+    max-width: 32vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-appearance-dialog input[role="switch"],
+  .dg-appearance-dialog input[role="switch"]::before,
+  .dg-appearance-swatch,
+  .dg-appearance-dialog .dg-appearance-custom,
+  .dg-appearance-dialog footer button {
+    transition: none;
+  }
+}
+
+@media print {
+  body .dg-appearance-dialog {
+    display: none;
+  }
+}

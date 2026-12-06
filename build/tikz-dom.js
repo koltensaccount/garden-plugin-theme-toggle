@@ -12,7 +12,36 @@ const palette = () => ({
 function resolve(value) {
   let result = String(value || '');
   for (let n = 0; n < 8 && result.includes('var('); n++) {
-    result = result.replace(/var\((--[\w-]+)(?:,\s*([^()]+))?\)/g, (_, key, fallback) => palette()[key] || fallback || '#808080');
+    let idx = result.indexOf('var(');
+    let out = '';
+    let cursor = 0;
+    while (idx !== -1) {
+      out += result.slice(cursor, idx);
+      let depth = 0;
+      let end = -1;
+      for (let i = idx + 3; i < result.length; i++) {
+        if (result[i] === '(') depth++;
+        else if (result[i] === ')') {
+          depth--;
+          if (depth === 0) { end = i; break; }
+        }
+      }
+      if (end === -1) {
+        out += result.slice(idx);
+        cursor = result.length;
+        break;
+      }
+      const inner = result.slice(idx + 4, end).trim();
+      const comma = inner.indexOf(',');
+      const key = (comma === -1 ? inner : inner.slice(0, comma)).trim();
+      const fallback = comma === -1 ? '' : inner.slice(comma + 1).trim();
+      out += palette()[key] || fallback || '#808080';
+      cursor = end + 1;
+      idx = result.indexOf('var(', cursor);
+    }
+    out += result.slice(cursor);
+    if (out === result) break;
+    result = out;
   }
   return result;
 }

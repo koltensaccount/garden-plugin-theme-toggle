@@ -1,6 +1,9 @@
 {
   "name": "garden-plugin-theme-toggle",
   "version": "1.6.1",
+  "description": "Visitor theme and reading preferences, build-time Easy TikZ graph publishing, lazy YouTube video callouts, and math callout/equation formatting for Digital Garden.",
+  "author": "koltensaccount",
+  "main": "index.js",
   "private": true,
   "scripts": {
     "check": "node scripts/check.cjs",

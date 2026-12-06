@@ -1,1 +1,1 @@
-<script>window.DG_THEME_TOGGLE = {{ pluginSettings | dump | safe }};</script>
+<script type="application/json" id="dg-theme-toggle-config">{{ (pluginSettings or {}) | dump | replace("<", "\\u003c") | replace(">", "\\u003e") | replace("\u2028", "\\u2028") | replace("\u2029", "\\u2029") | safe }}</script>

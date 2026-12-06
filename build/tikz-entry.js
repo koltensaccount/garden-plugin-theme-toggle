@@ -7,6 +7,11 @@ const { SVGRenderer } = require(process.env.EASY_TIKZ_SOURCE + '/src/renderer.ts
 const { SVG3DRenderer } = require(process.env.EASY_TIKZ_SOURCE + '/src/renderer3d.ts');
 const dom = require('./tikz-dom');
 let ready;
+let fontBuffer;
+function getFontBuffer() {
+  if (!fontBuffer) fontBuffer = fs.readFileSync(path.join(__dirname, 'NotoSans-Regular.ttf'));
+  return fontBuffer;
+}
 exports.prepare = () => ready || (ready = initWasm(fs.readFileSync(path.join(__dirname, 'resvg.wasm'))));
 exports.render = function (source, dark = false, scale = 4) {
   if (source.length > 128000) throw new Error('Chart source exceeds 128 KB');
@@ -14,7 +19,7 @@ exports.render = function (source, dark = false, scale = 4) {
   if (typeof parsed === 'string') throw new Error(parsed);
   if (parsed.problems.length) throw new Error(parsed.problems.map(p => p.message).join('; '));
   const settings = SettingsManager.fromJSON(JSON.parse(JSON.stringify(parsed.data)));
-  const math = settings.createMathContext({memo:false});
+  const math = settings.createMathContext({ memo: false });
   const config = settings.toRendererConfig(math);
   if (![config.width, config.height].every(n => Number.isFinite(n) && n > 0 && n <= 2400)) throw new Error('Chart dimensions must be between 1 and 2400 pixels');
   if (config.width * config.height * scale * scale > 24000000) throw new Error('Chart export exceeds the 24 megapixel limit');
@@ -22,10 +27,10 @@ exports.render = function (source, dark = false, scale = 4) {
   let svg;
   if (config.is3D) {
     const renderer = new SVG3DRenderer();
-    renderer.renderSvg(config, {math});
+    renderer.renderSvg(config, { math });
     svg = renderer.getElement().querySelector('svg');
   } else {
-    svg = new SVGRenderer(config, {math, quality:'full'}).render();
+    svg = new SVGRenderer(config, { math, quality: 'full' }).render();
   }
   if (!svg) throw new Error('Chart renderer returned no picture');
   // Math labels stay vector paths instead of being flattened to plain text.
@@ -34,8 +39,10 @@ exports.render = function (source, dark = false, scale = 4) {
     if (!label) throw new Error('Chart label could not be exported');
     label.setAttribute('x', fo.getAttribute('x') || '0');
     label.setAttribute('y', fo.getAttribute('y') || '0');
-    label.setAttribute('width', fo.getAttribute('width'));
-    label.setAttribute('height', fo.getAttribute('height'));
+    const w = fo.getAttribute('width');
+    const h = fo.getAttribute('height');
+    if (w !== null) label.setAttribute('width', w);
+    if (h !== null) label.setAttribute('height', h);
     fo.replaceWith(label);
   });
   const background = svg.querySelector(':scope > rect');
@@ -45,14 +52,14 @@ exports.render = function (source, dark = false, scale = 4) {
       if (attr.value.includes('var(')) el.setAttribute(attr.name, dom.resolve(attr.value));
     }
   }
-  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   const renderer = new Resvg(svg.outerHTML, {
-    fitTo:{mode:'width',value:Math.round(config.width * scale)},
-    font:{fontBuffers:[fs.readFileSync(path.join(__dirname,'NotoSans-Regular.ttf'))],defaultFontFamily:'Noto Sans',loadSystemFonts:false},
+    fitTo: { mode: 'width', value: Math.round(config.width * scale) },
+    font: { fontBuffers: [getFontBuffer()], defaultFontFamily: 'Noto Sans', loadSystemFonts: false },
   });
   let image;
   try {
-    image=renderer.render();
-    return {png:Buffer.from(image.asPng()),width:config.width,height:config.height};
-  } finally { if(image)image.free();renderer.free(); }
+    image = renderer.render();
+    return { png: Buffer.from(image.asPng()), width: config.width, height: config.height };
+  } finally { if (image) image.free(); renderer.free(); }
 };

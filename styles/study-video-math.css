@@ -1,0 +1,72 @@
+/* Self-contained structural styles for lazy video callouts, overflowing inline math,
+   study labels, and quiet solution/answer callout disclosures. Low-specificity
+   :where() selectors let companion themes (such as Folio) override cleanly. */
+
+.cl-video-ready > .callout-title {
+  cursor: pointer;
+}
+
+.cl-video-ready > .callout-title:focus-visible {
+  outline: 2px solid var(--interactive-accent, #5b7cfa);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.cl-video-ready.is-collapsed > .callout-content {
+  display: none;
+}
+
+.cl-video-player {
+  margin-top: 0.75em;
+  max-width: 100%;
+}
+
+.cl-video-player iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+}
+
+.folio-inline-math-scroll {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  -webkit-overflow-scrolling: touch;
+}
+
+.folio-inline-math-scroll:focus-visible {
+  outline: 2px solid var(--interactive-accent, #5b7cfa);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+:where(.folio-study-label) {
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted, inherit);
+}
+
+:where(.callout[data-callout="solution" i], .callout[data-callout="answer" i]) {
+  background-color: transparent;
+  border: 0;
+  border-left: 1px solid var(--background-modifier-border, rgba(128, 128, 128, 0.35));
+  border-radius: 0;
+  padding-left: 0.9em;
+}
+
+:where(.callout[data-callout="solution" i], .callout[data-callout="answer" i]) > .callout-title > .callout-icon {
+  display: none;
+}
+
+:where(.callout[data-callout="solution" i], .callout[data-callout="answer" i]) > .callout-title > .callout-title-inner {
+  font-style: italic;
+  color: var(--text-muted, inherit);
+}

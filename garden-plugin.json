@@ -2,7 +2,7 @@
   "id": "theme-toggle",
   "name": "Appearance & Reading",
   "version": "1.6.1",
-  "description": "Theme-aware reading preferences and automatic high-resolution Easy TikZ graph publishing.",
+  "description": "Visitor theme and reading preferences, build-time Easy TikZ graph publishing, lazy YouTube video callouts, and math callout/equation formatting.",
   "author": "koltensaccount",
   "hooks": "index.js",
   "assets": [
@@ -18,13 +18,15 @@
     "lib/display-math-layout.cjs"
   ],
   "slots": {
+    "common.head": "templates/head.njk",
     "common.footer": "templates/config.njk"
   },
   "styles": [
     "styles/nav-tools.css",
     "styles/theme-toggle.css",
     "styles/callout-references.css",
-    "styles/tikz-graphs.css"
+    "styles/tikz-graphs.css",
+    "styles/study-video-math.css"
   ],
   "scripts": [
     "assets/nav-tools.js",
