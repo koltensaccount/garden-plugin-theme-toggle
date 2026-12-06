@@ -15,7 +15,10 @@ const slots = new Set(["common.head","common.header","common.beforeContent","com
 for (const slot of Object.keys(manifest.slots || {})) if (!slots.has(slot)) throw new Error("Unknown slot: " + slot);
 const array = value => value === undefined ? [] : Array.isArray(value) ? value : [value];
 const files = [...array(manifest.hooks), ...array(manifest.styles), ...array(manifest.scripts), ...array(manifest.assets), ...Object.values(manifest.slots || {}).flatMap(array)];
-for (const file of files) if (file.startsWith("/") || file.includes("\\") || file.split("/").includes("..") || !fs.existsSync(path.join(root, file))) throw new Error("Invalid declared path: " + file);
+for (const file of files) {
+  if (file.startsWith("/") || file.includes("\\") || file.split("/").includes("..") || !fs.existsSync(path.join(root, file))) throw new Error("Invalid declared path: " + file);
+  if (fs.statSync(path.join(root, file)).size > 2 * 1024 * 1024) throw new Error("Declared file exceeds 2 MB installer limit: " + file);
+}
 const keys = new Set();
 for (const setting of manifest.settings || []) {
   if (keys.has(setting.key)) throw new Error("Duplicate setting");
