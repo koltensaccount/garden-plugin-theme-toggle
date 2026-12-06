@@ -59,6 +59,7 @@ module.exports = {
   },
   setupMarkdown(md, context) {
     const settings = (context && context.settings) || {};
+    md.use(require('./lib/adaptive-svg.cjs').adaptiveSvg);
     md.use(displayMathLayout);
     if (settings.renderEasyTikz === false) return;
     const original = md.renderer.rules.fence || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
@@ -70,6 +71,8 @@ module.exports = {
       if (language !== 'easy-tikz' && !(language === 'tikz' && token.content.trim().startsWith('{'))) {
         return original(tokens, index, options, env, self);
       }
+      // The editor can leave an empty chart containing only its initial show command.
+      if (/^\s*(?:show\s*)?$/i.test(token.content)) return '';
       const chartSource = chartSourceForExport(token.content);
       const key = crypto.createHash('sha256').update(JSON.stringify([FORMAT, scale, token.content])).digest('hex');
       const cache = path.resolve('.cache', 'dg-appearance-tikz');

@@ -87,6 +87,16 @@ test('editor-generated redundant show before explicit bounds exports without cha
   const md=new MarkdownIt();hooks.setupMarkdown(md,{settings:{}});
   assert.match(md.render(note),/dg-tikz-graph/);
   assert.equal(note,before);
-  assert.throws(()=>md.render('```easy-tikz\nshow\n```'),/show takes ranges/,'A bare show without explicit bounds still fails');
+  assert.equal(md.render('```easy-tikz\nshow\n```'),'','An editor-left bare show chart renders empty without failing builds');
+  assert.equal(md.render('```easy-tikz\n   \n```'),'','An empty easy-tikz block renders empty without failing builds');
   assert.throws(()=>md.render('```easy-tikz\n'+chart+'\nshow\n```'),/show takes ranges/,'Only the redundant directive preceding explicit bounds is ignored');
+});
+
+test('inline adaptive SVGs with prefers-color-scheme are isolated into img data URIs', ()=>{
+  const md=new MarkdownIt({html:true});hooks.setupMarkdown(md,{settings:{renderEasyTikz:false}});
+  const adaptive='<svg width="320" viewBox="0 0 10 10"><style>@media (prefers-color-scheme: dark){:root{color:#fff}}</style><circle cx="5" cy="5" r="4"/></svg>';
+  const plain='<svg width="20" height="20"><circle cx="10" cy="10" r="8"/></svg>';
+  const out=md.render(adaptive+'\n\n'+plain);
+  assert.match(out,/<img class="dg-adaptive-svg" src="data:image\/svg\+xml;base64,[^"]+" alt="" style="width:320px;max-width:100%;height:auto">/);
+  assert.match(out,/<svg width="20" height="20"><circle cx="10" cy="10" r="8"\/><\/svg>/);
 });

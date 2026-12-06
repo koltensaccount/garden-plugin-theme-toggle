@@ -1,7 +1,7 @@
 {
   "id": "theme-toggle",
   "name": "Appearance & Reading",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "Visitor theme and reading preferences, build-time Easy TikZ graph publishing, lazy YouTube video callouts, and math callout/equation formatting.",
   "author": "koltensaccount",
   "hooks": "index.js",
@@ -16,7 +16,8 @@
     "lib/THIRD-PARTY.txt",
     "lib/THIRD-PARTY-LICENSES.txt",
     "lib/easy-tikz-renderer.cjs.LEGAL.txt",
-    "lib/display-math-layout.cjs"
+    "lib/display-math-layout.cjs",
+    "lib/adaptive-svg.cjs"
   ],
   "slots": {
     "common.head": "templates/head.njk",
